@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SIGA-UGMA | Sistema Cloud</title>
+    <title>SIGA-UGMA </title>
     <link rel="icon" type="image/png" href="https://th.bing.com/th/id/OIP.poJxYuRKaVQzFCGmWLbvcAHaHa?w=162&h=180&c=7&r=0&o=7&cb=defcache2&dpr=1.4&pid=1.7&rm=3&defcache=1">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -14,135 +14,124 @@
         header { background-color: var(--blanco); padding: 15px; text-align: center; border-bottom: 6px solid var(--oro); }
         .logo-oficial { width: 90px; height: auto; cursor: pointer; }
         .container { padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; flex-grow: 1; }
-        .perfil-usuario { background: linear-gradient(135deg, var(--oro) 0%, #e6be00 100%); color: var(--azul); width: 100%; max-width: 350px; padding: 15px; border-radius: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 8px 15px rgba(0,0,0,0.3); cursor: pointer; position: relative; }
+        .perfil-usuario { background: linear-gradient(135deg, var(--oro) 0%, #e6be00 100%); color: var(--azul); width: 100%; max-width: 350px; padding: 15px; border-radius: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 8px 15px rgba(0,0,0,0.3); cursor: pointer; }
         .perfil-usuario i { font-size: 35px; }
         .bienvenida h2 { margin: 0; font-size: 0.9rem; font-weight: 800; }
         .bienvenida p { margin: 0; font-size: 0.8rem; font-weight: 600; }
         #reader { width: 100%; max-width: 350px; border-radius: 15px; overflow: hidden; border: 4px solid var(--oro); background: #000; display: none; }
         .btn-scan { background-color: var(--blanco); color: var(--azul); width: 120px; height: 120px; border-radius: 50%; border: 8px solid var(--oro); display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; font-weight: bold; }
-        .btn-scan i { font-size: 35px; margin-bottom: 5px; }
         .reporte-mini { background: rgba(255,255,255,0.1); width: 100%; max-width: 350px; border-radius: 10px; padding: 15px; }
         .stats { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; }
-        .status-msg { font-size: 0.8rem; margin-top: 10px; text-align: center; font-weight: bold; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 5px; color: #fff; word-wrap: break-word; }
+        .status-msg { font-size: 0.85rem; margin-top: 10px; text-align: center; font-weight: bold; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 8px; color: #fff; }
         #selector-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; }
-        .modal-content { background: var(--blanco); color: var(--azul); width: 80%; max-width: 300px; border-radius: 20px; padding: 20px; text-align: center; }
-        .opcion-perfil { padding: 12px; margin: 8px 0; border: 2px solid #eee; border-radius: 10px; cursor: pointer; font-weight: 800; text-transform: uppercase; }
+        .modal-content { background: var(--blanco); color: var(--azul); width: 85%; max-width: 350px; border-radius: 20px; padding: 20px; text-align: center; }
+        .lista-perfiles { max-height: 300px; overflow-y: auto; margin-bottom: 15px; }
+        .opcion-perfil { padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; text-align: left; cursor: pointer; }
         footer { text-align: center; padding: 15px; font-size: 0.6rem; background: rgba(0,0,0,0.3); margin-top: auto; }
     </style>
 </head>
 <body>
     <header>
-        <a href="https://www.instagram.com/ugma.anaco/" target="_blank">
+        <a href="https://www.instagram.com/ugma.anaco/" target="_blank" rel="noopener noreferrer">
             <img src="https://th.bing.com/th/id/OIP.poJxYuRKaVQzFCGmWLbvcAHaHa?w=162&h=180&c=7&r=0&o=7&cb=defcache2&dpr=1.4&pid=1.7&rm=3&defcache=1" alt="Logo UGMA" class="logo-oficial">
         </a>
     </header>
     <div class="container">
         <div class="perfil-usuario" onclick="abrirSelector()">
-            <i class="fas fa-user-tie" id="user-icon"></i>
+            <i class="fas fa-user-circle"></i>
             <div class="bienvenida">
-                <h2 id="prof-nombre">equipo</h2>
-                <p id="prof-materia">Ingeniería en Informática</p>
-                <small id="prof-info">(Equivalencia)</small>
+                <h2 id="prof-nombre">Cargando...</h2>
+                <p id="prof-materia">Sincronizando perfiles</p>
+                <small id="prof-info">(Toque para cambiar)</small>
             </div>
-            <i class="fas fa-chevron-down" style="margin-left:auto; opacity:0.5"></i>
         </div>
         <div id="reader"></div>
         <div class="btn-scan" id="btn-principal" onclick="activarCamara()">
-            <i class="fas fa-qrcode"></i>
+            <i class="fas fa-qrcode" style="font-size: 35px; margin-bottom: 5px;"></i>
             <span>ESCANEAR</span>
         </div>
         <div class="reporte-mini">
             <div class="stats">
                 <span>REGISTRADOS: <b id="count">0</b></span>
-                <span>META: <b id="total">3</b></span>
+                <span>META: <b id="total">0</b></span>
             </div>
-            <div id="status-text" class="status-msg">LISTO PARA CONECTAR</div>
+            <div id="status-text" class="status-msg">ESPERANDO SELECCIÓN</div>
         </div>
     </div>
-    <div id="selector-modal" onclick="cerrarSelector()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <h3 style="margin-top:0">CURSOS DISPONIBLES</h3>
-            <div class="opcion-perfil" onclick="cambiarPerfil('equipo', 'Ingeniería en Informática', '(Equivalencia)', 0, 3)">equipo</div>
-            <div class="opcion-perfil" onclick="cambiarPerfil('Emerson', 'Introducción a la Ingeniería', '(Aula 5)', 0, 31)">Prof. Emerson</div>
-            <div class="opcion-perfil" onclick="cambiarPerfil('Rafael', 'Matemáticas', '(Aula 6)', 0, 20)">Prof. Rafael</div>
-            <button onclick="cerrarSelector()" style="margin-top:10px; border:none; background:none; font-weight:bold; color:#999">CERRAR</button>
+    <div id="selector-modal">
+        <div class="modal-content">
+            <h3 style="margin:0 0 10px 0">CLASES EN LA NUBE</h3>
+            <div class="lista-perfiles" id="lista-perfiles">Obteniendo datos de Google Sheets...</div>
+            <button onclick="cerrarSelector()" style="border:none; background:none; color:#999; font-weight:bold; cursor:pointer;">CERRAR</button>
         </div>
     </div>
-    <footer>SISTEMA DE ASISTENCIA | UGMA ANACO 2026</footer>
+    <footer>SISTEMA DE ASISTENCIA  | UGMA ANACO </footer>
     <script>
-        // PEGA AQUÍ TU NUEVO LINK DE GOOGLE SCRIPT
-        const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzI_rl7OSOLGhLHXX8FvE4P3iGLOm1zitjNxWSfzL71ZzmnopYrLFViXu3PdMPgqSvk/exec"; 
-
+        const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbxNbCqpDlLkFEe6V5Et1bv6P8v2GGWytQeXOJl6rnNzO47dYil-utLPTBEQ0Oz33qGX/exec"; 
         let asistentesActuales = 0;
         let html5QrCode;
         let ultimoCodigo = "";
         let procesando = false;
+        let perfilesGlobales = [];
+
+        async function cargarPerfiles() {
+            try {
+                const response = await fetch(URL_GOOGLE_SCRIPT);
+                perfilesGlobales = await response.json();
+                renderPerfiles();
+                if(perfilesGlobales.length > 0) seleccionarPerfil(perfilesGlobales[0].id);
+            } catch (e) {
+                document.getElementById('lista-perfiles').innerText = "Error al conectar con la base de datos.";
+            }
+        }
+
+        function renderPerfiles() {
+            const lista = document.getElementById('lista-perfiles');
+            lista.innerHTML = perfilesGlobales.map(p => `
+                <div class="opcion-perfil" onclick="seleccionarPerfil(${p.id})">
+                    <b>${p.prof}</b><br><small>${p.mat} (Meta: ${p.total})</small>
+                </div>
+            `).join('');
+        }
+
+        function seleccionarPerfil(id) {
+            const p = perfilesGlobales.find(item => item.id === id);
+            document.getElementById('prof-nombre').innerText = p.prof;
+            document.getElementById('prof-materia').innerText = p.mat;
+            document.getElementById('total').innerText = p.total;
+            document.getElementById('count').innerText = 0;
+            asistentesActuales = 0;
+            cerrarSelector();
+        }
 
         function abrirSelector() { document.getElementById('selector-modal').style.display = 'flex'; }
         function cerrarSelector() { document.getElementById('selector-modal').style.display = 'none'; }
-
-        function cambiarPerfil(nombre, materia, info, presentes, total) {
-            document.getElementById('prof-nombre').innerText = (nombre === 'equipo') ? nombre : "Prof. " + nombre;
-            document.getElementById('prof-materia').innerText = materia;
-            document.getElementById('prof-info').innerText = info;
-            document.getElementById('count').innerText = presentes;
-            document.getElementById('total').innerText = total;
-            asistentesActuales = presentes;
-            ultimoCodigo = "";
-            cerrarSelector();
-        }
 
         async function activarCamara() {
             const readerDiv = document.getElementById('reader');
             const btnScan = document.getElementById('btn-principal');
             readerDiv.style.display = 'block';
             btnScan.style.display = 'none';
-            try {
-                html5QrCode = new Html5Qrcode("reader");
-                await html5QrCode.start({ facingMode: "environment" }, { fps: 5, qrbox: 250 }, onScanSuccess);
-            } catch (err) {
-                alert("Error de cámara: Activa el acceso en ajustes.");
-                readerDiv.style.display = 'none';
-                btnScan.style.display = 'flex';
-            }
+            html5QrCode = new Html5Qrcode("reader");
+            await html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: 250 }, onScanSuccess);
         }
 
         function onScanSuccess(decodedText) {
             if (procesando || decodedText === ultimoCodigo) return;
-            
             procesando = true;
             ultimoCodigo = decodedText;
-            
-            document.getElementById('status-text').innerText = "PROCESANDO: " + decodedText;
-            document.getElementById('status-text').style.color = "#FFD700";
-
-            const datos = {
-                estudiante: decodedText,
-                profesor: document.getElementById('prof-nombre').innerText,
-                materia: document.getElementById('prof-materia').innerText
-            };
-
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(datos)
-            })
+            const textoLimpio = decodedText.replace(/(http|https):\/\//gi, "").trim();
+            document.getElementById('status-text').innerText = "GUARDANDO: " + textoLimpio;
+            const datos = { estudiante: textoLimpio, profesor: document.getElementById('prof-nombre').innerText, materia: document.getElementById('prof-materia').innerText };
+            fetch(URL_GOOGLE_SCRIPT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(datos) })
             .then(() => {
                 asistentesActuales++;
                 document.getElementById('count').innerText = asistentesActuales;
-                document.getElementById('status-text').innerText = "REGISTRO EXITOSO: " + decodedText;
-                document.getElementById('status-text').style.color = "#2ecc71";
-                if (navigator.vibrate) navigator.vibrate(100);
-                
-                // Permitir nuevo escaneo tras 3 segundos para evitar colapso
+                document.getElementById('status-text').innerText = "✅ REGISTRADO:\n" + textoLimpio;
                 setTimeout(() => { procesando = false; ultimoCodigo = ""; }, 3000);
-            })
-            .catch(() => {
-                document.getElementById('status-text').innerText = "ERROR DE SINCRONIZACIÓN";
-                procesando = false;
             });
         }
+        window.onload = cargarPerfiles;
     </script>
 </body>
 </html>
